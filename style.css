@@ -1,0 +1,242 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(90deg, #000 0 40%, rgba(0, 0, 0, 0.1)),
+    url('./img.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 100vh;
+  position: relative;
+}
+
+header {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10%;
+  align-items: center;
+  margin: 5px 0;
+}
+
+.logo {
+  width: 300px;
+  height: auto;
+}
+
+.logo img {
+  width: 100%;
+}
+
+header .menu {
+  display: flex;
+  list-style: none;
+}
+
+header .menu li {
+  margin: 0 20px;
+  position: relative;
+}
+
+header .menu li a {
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #fff;
+  font-size: 17px;
+  position: relative;
+}
+
+header .menu li a::before {
+  position: absolute;
+  content: '';
+  height: 4px;
+  width: 0;
+  background-color: #6b2537;
+  bottom: -2px;
+  left: 0;
+  transition: width 0.3s ease-in-out;
+}
+
+header .menu li a:hover::before {
+  width: 100%;
+}
+
+/* section banniere */
+.banniere {
+  width: 50%;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 5%;
+}
+
+.banniere h2 {
+  color: #fff;
+  font-size: 40px;
+  font-style: italic;
+}
+
+.banniere p {
+  color: #ccc;
+  font-style: oblique;
+  font-size: 18px;
+}
+
+.banniere a {
+  text-decoration: none;
+  padding: 10px;
+  background-color: #6b2537;
+  width: fit-content;
+  margin-top: 15px;
+  color: #fff;
+  border: 2px solid #6b2537;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.banniere a:hover {
+  transform: scale(0.9);
+  background: #000;
+  color: #6b2537;
+  font-weight: bold;
+}
+
+/* vidéo */
+.video-annonce {
+  width: 100%;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-annonce h1 {
+  font-size: 35px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.video-annonce video {
+  height: 70%;
+}
+
+/* Responsivité */
+@media (max-width: 842px) {
+  body {
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5)),
+      url('./img.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  header {
+    padding: 15px;
+    position: relative;
+  }
+
+  /* cache menu desktop */
+  header .menu {
+    display: none;
+  }
+
+  /* menu responsive (slide depuis la gauche) */
+  header .menu.responsive {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: -100%; /* caché au départ */
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 999;
+
+    transition: left 0.4s ease-in-out;
+  }
+
+  header .menu.responsive.active {
+    left: 0; /* slide in */
+  }
+
+  header .menu li {
+    margin: 20px 0;
+  }
+
+  .banniere a {
+    background-color: #8a0161;
+    border: 2px solid #6b2537;
+  }
+
+  .banniere a:hover {
+    background: #681b1b;
+    color: #fff;
+  }
+
+  /* burger */
+  .menu-toggle {
+    position: relative;
+    height: 50px;
+    width: 50px;
+    border: 2px solid #600d15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1000;
+    transition: 0.5s;
+  }
+
+  .menu-toggle span {
+    height: 2px;
+    width: 40px;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .menu-toggle span::after,
+  .menu-toggle span::before {
+    content: '';
+    position: absolute;
+    height: 2px;
+    width: 40px;
+    background: #fff;
+    left: 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .menu-toggle span::after {
+    top: 10px;
+  }
+
+  .menu-toggle span::before {
+    top: -10px;
+  }
+
+  /* animation burger -> croix */
+  .menu-toggle.active span {
+    background: transparent;
+  }
+
+  .menu-toggle.active span::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+
+  .menu-toggle.active span::after {
+    transform: rotate(-45deg);
+    top: 0;
+  }
+}
